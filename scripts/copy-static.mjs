@@ -1,4 +1,4 @@
-import {cp, mkdir, readdir} from 'node:fs/promises';
+import {cp, mkdir, readdir, access} from 'node:fs/promises';
 import {resolve, basename} from 'node:path';
 
 const root = process.cwd();
@@ -11,6 +11,10 @@ const excluded = new Set([
 ]);
 
 await mkdir(output, {recursive: true});
+try {
+  await access(resolve(root, 'public'));
+  await cp(resolve(root, 'public'), output, {recursive: true});
+} catch {}
 for (const entry of await readdir(root, {withFileTypes: true})) {
   if (excluded.has(entry.name)) continue;
   if (entry.isDirectory() && !['activacion', 'activacion-licencias', 'assets', 'ejemplos', 'portfolio-assets'].includes(entry.name)) continue;
