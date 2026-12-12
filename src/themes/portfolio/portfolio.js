@@ -131,7 +131,7 @@ export const portfolioTheme = {
     "--color-text-accent": "light-dark(#81391f, #f0a083)",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "light-dark(#211d19, #211d19)",
+    "--color-on-accent": "light-dark(#fffdf8, #211d19)",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",

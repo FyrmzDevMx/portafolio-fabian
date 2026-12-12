@@ -26,8 +26,8 @@ a { text-decoration: none; }
 .hero h1 em, .section-heading h2 em, .manifesto h2 em, .about h2 em, .contact h2 em { color: var(--color-accent); font-style: normal; }
 .lead { margin-top: 28px; font-size: clamp(18px, 1.65vw, 23px); line-height: 1.5; max-width: 49ch; color: var(--color-ink-2); }
 .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 28px; }
-.hero-actions [data-astryx] { min-height: 48px; background: var(--color-night); color: var(--color-light); }
-.hero-actions a.astryx-button, .manifesto-copy a.astryx-button { min-height: 48px; height: 48px; }
+.hero-actions a.astryx-button, .manifesto-copy a.astryx-button { min-height: 48px; height: 48px; color: var(--color-light) !important; background: var(--color-night); }
+.hero-actions a.astryx-button span, .manifesto-copy a.astryx-button span { color: inherit !important; }
 .text-link { font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--color-rule); padding: 8px 0; }
 .text-link span { color: var(--color-accent); padding-left: 9px; }
 .starting-price { margin-top: 26px; font-size: 12px; color: var(--color-muted); }
@@ -83,6 +83,29 @@ a { text-decoration: none; }
 .card-cta > span { font-size: 17px; color: var(--color-accent); transition: transform var(--dur-short); }
 .card-cta:hover > span { transform: translate(3px, -3px); }
 .price-footnote { max-width: 85ch; margin-top: 30px; color: var(--color-muted); font-size: 14px; }
+.guide-download { display: inline-flex; flex-direction: column; gap: 5px; margin-top: 18px; padding: 13px 16px; border: 1px solid var(--color-rule); font-size: 14px; font-weight: 700; transition: border-color var(--dur-short), background var(--dur-short); }
+.guide-download:hover { border-color: var(--color-accent); background: var(--color-plate); }
+.guide-download span { color: var(--color-muted); font-size: 12px; font-weight: 400; }
+.starting-price { margin-top: 23px; color: var(--color-muted); font-size: 13px; }
+.starting-price strong { color: var(--color-ink); }
+.quote { padding-block: var(--section-gap); display: grid; grid-template-columns: minmax(250px, .85fr) minmax(320px, 1.15fr); gap: clamp(40px, 8vw, 110px); align-items: start; background: var(--color-plate); max-width: none; }
+.quote-intro { max-width: 520px; }
+.quote-intro h2 { font: 700 clamp(40px, 5vw, 68px)/1 var(--font-display); letter-spacing: -.06em; }
+.quote-intro h2 em { color: var(--color-accent); font-style: normal; }
+.quote-intro > p:not(.eyebrow) { margin-top: 22px; color: var(--color-ink-2); font-size: 16px; line-height: 1.6; }
+.quote-intro .quote-hint { color: var(--color-muted); font-size: 14px; }
+.quote-form { max-width: 640px; display: grid; gap: 22px; }
+.quote-form [data-astryx] { width: 100%; }
+.quote-form > button[data-astryx] { width: fit-content; min-height: 48px; }
+.quote-form .form-note { color: var(--color-muted); font-size: 12px; line-height: 1.5; }
+.faq { padding-block: var(--section-gap); }
+.faq-list { max-width: 980px; margin-inline: auto; border-top: 1px solid var(--color-rule); }
+.faq-list details { border-bottom: 1px solid var(--color-rule); }
+.faq-list summary { cursor: pointer; list-style: none; position: relative; padding: 22px 42px 22px 0; font: 600 18px/1.35 var(--font-display); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; position: absolute; right: 6px; top: 18px; color: var(--color-accent); font: 26px/1 var(--font-body); }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { max-width: 76ch; padding: 0 42px 22px 0; color: var(--color-muted); font-size: 15px; line-height: 1.65; }
 .manifesto { padding-block: var(--section-gap); display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(35px, 8vw, 120px); background: var(--color-paper-2); max-width: none; }
 .manifesto-mark { align-self: start; justify-self: center; font: clamp(160px, 26vw, 380px)/.8 var(--font-body); color: var(--color-accent); }
 .manifesto-copy { max-width: 710px; }
@@ -109,10 +132,10 @@ a { text-decoration: none; }
 .contact > p:not(.eyebrow) { max-width: 52ch; margin-top: 23px; color: var(--color-low); font-size: 15px; }
 .contact-email { margin-top: 16px; color: #ffd0bb; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .contact .deposit-note { font-size: 11px !important; color: var(--color-dim) !important; }
-.site-footer { padding: 28px var(--gutter); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; background: var(--color-night); border-top: 1px solid var(--color-line-dark); color: var(--color-pale); }
+.site-footer { padding: 28px var(--gutter); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px 26px; background: var(--color-night); border-top: 1px solid var(--color-line-dark); color: var(--color-pale); }
 .site-footer .brand > span:first-child { color: var(--color-ink); background: var(--color-paper); }
-.site-footer > p { color: var(--color-mid); font-size: 12px; }
-.footer-links { display: flex; justify-content: end; flex-wrap: wrap; gap: 16px; grid-column: 3; font-size: 12px; }
+.site-footer > p { grid-column: 2; justify-self: end; color: var(--color-mid); font-size: 12px; }
+.footer-links { display: flex; justify-content: start; flex-wrap: wrap; gap: 16px; grid-column: 1 / -1; font-size: 12px; }
 .site-footer small { grid-column: 1 / -1; color: var(--color-dim); font: 12px var(--font-outlier); }
 @media (max-width: 850px) {
   .hero { min-height: auto; grid-template-columns: 1fr 0.86fr; gap: 20px; padding-top: 96px; }
@@ -122,6 +145,8 @@ a { text-decoration: none; }
   .art-note { left: -10px; }
   .section-heading { align-items: start; flex-direction: column; gap: 18px; }
   .section-heading > p { max-width: 54ch; }
+  .quote { grid-template-columns: 1fr; gap: 32px; }
+  .quote-form { width: 100%; }
   .price-card { padding: 22px; }
   .manifesto { grid-template-columns: .45fr 1.55fr; gap: 22px; }
   .manifesto-mark { font-size: 170px; }
@@ -149,6 +174,8 @@ a { text-decoration: none; }
   .scroll-cue { margin-top: 0; }
   .section-heading { margin-bottom: 36px; }
   .section-heading h2, .manifesto h2, .about h2, .contact h2 { font-size: clamp(40px, 10vw, 54px); }
+  .quote-intro h2 { font-size: clamp(40px, 10vw, 54px); }
+  .faq-list summary { font-size: 16px; }
   .sample-card [data-astryx] { max-height: 280px; }
   .price-card { min-height: 0; }
   .price-card.featured { transform: none; }

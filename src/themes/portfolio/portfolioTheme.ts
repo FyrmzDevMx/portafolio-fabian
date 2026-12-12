@@ -11,7 +11,7 @@ export const portfolioTheme = defineTheme({
     '--color-background-card': ['#fffdf8', '#211d19'],
     '--color-background-muted': ['#e8e0d4', '#302922'],
     '--color-accent': ['#713018', '#f0a083'],
-    '--color-on-accent': ['#211d19', '#211d19'],
+    '--color-on-accent': ['#fffdf8', '#211d19'],
     '--color-accent-muted': ['#f0ddd0', '#593426'],
     '--color-text-primary': ['#211d19', '#f7f0e5'],
     '--color-text-secondary': ['#665d54', '#c8baaa'],
