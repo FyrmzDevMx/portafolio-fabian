@@ -1,0 +1,38 @@
+{
+  "name": "portafolio-fabian",
+  "version": "1.0.0",
+  "description": "Sitio de servicios web y portafolio de Fabián Ramírez",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-static.mjs",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FyrmzDevMx/portafolio-fabian.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/FyrmzDevMx/portafolio-fabian/issues"
+  },
+  "homepage": "https://github.com/FyrmzDevMx/portafolio-fabian#readme",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.23",
+    "@astryxdesign/core": "^0.7.23",
+    "@astryxdesign/theme-neutral": "^0.7.23",
+    "@heroicons/react": "^2.2.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "puppeteer-core": "^26.1.0"
+  }
+}
