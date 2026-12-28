@@ -72,29 +72,22 @@ function buildLabelCanvas(wine: WineSpec): HTMLCanvasElement {
   }
   ctx.restore();
 
-  // Top & bottom crisp hairline borders
+  // Fine double estate frame around label
   ctx.strokeStyle = wine.labelAccent;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(0, 14);
-  ctx.lineTo(width, 14);
-  ctx.moveTo(0, height - 14);
-  ctx.lineTo(width, height - 14);
-  ctx.stroke();
+  ctx.globalAlpha = 0.65;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(18, 18, width - 36, height - 36);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(26, 26, width - 52, height - 52);
+  ctx.globalAlpha = 1;
 
   // Side vertical seam divider separating front (x: 0..512) and back (x: 512..1024)
   ctx.strokeStyle = wine.labelInk;
   ctx.globalAlpha = 0.14;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(24, 34);
-  ctx.lineTo(24, height - 34);
-  ctx.moveTo(488, 34);
-  ctx.lineTo(488, height - 34);
-  ctx.moveTo(536, 34);
-  ctx.lineTo(536, height - 34);
-  ctx.moveTo(1000, 34);
-  ctx.lineTo(1000, height - 34);
+  ctx.moveTo(512, 26);
+  ctx.lineTo(512, height - 26);
   ctx.stroke();
   ctx.globalAlpha = 1;
 
@@ -104,159 +97,132 @@ function buildLabelCanvas(wine: WineSpec): HTMLCanvasElement {
   // Top micro header
   ctx.fillStyle = wine.labelInk;
   ctx.textAlign = 'center';
-  ctx.font = '600 17px "JetBrains Mono", monospace';
-  ctx.fillText(`CASA BRUMA  ·  ${wine.vintage}`, fx, 64);
+  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.fillText(`CASA BRUMA  ·  VALLE DE ALTURA`, fx, 68);
 
-  // Art-directed vector motif per wine
+  // Subtle top rule
+  ctx.strokeStyle = wine.labelAccent;
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(fx - 90, 82);
+  ctx.lineTo(fx + 90, 82);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Engraved fine-line vector motif per wine
   ctx.save();
-  ctx.translate(fx, 298);
+  ctx.translate(fx, 304);
   if (wine.motif === 'citrus') {
-    // Bold halftone orange/sun circle echoing packaging poster art
-    ctx.fillStyle = wine.labelAccent;
-    ctx.beginPath();
-    ctx.arc(0, 0, 86, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = wine.labelBg;
-    for (let ry = -70; ry <= 70; ry += 16) {
-      for (let rx = -70; rx <= 70; rx += 16) {
-        if (rx * rx + ry * ry < 76 * 76) {
-          const r = 3.2 + (ry + 70) / 52;
-          ctx.beginPath();
-          ctx.arc(rx, ry, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+    // Delicate concentric amphora / sun-ray engraving
+    ctx.strokeStyle = wine.labelAccent;
+    ctx.lineWidth = 1.6;
+    for (let i = 1; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, i * 15, 0, Math.PI * 2);
+      ctx.stroke();
     }
-    ctx.strokeStyle = wine.labelInk;
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(0, 0, 92, 0.25, Math.PI * 1.45);
-    ctx.stroke();
-    // Leaf
-    ctx.fillStyle = wine.labelInk;
-    ctx.beginPath();
-    ctx.moveTo(8, -76);
-    ctx.quadraticCurveTo(54, -110, 74, -68);
-    ctx.quadraticCurveTo(36, -54, 8, -76);
-    ctx.fill();
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 18, Math.sin(a) * 18);
+      ctx.lineTo(Math.cos(a) * 86, Math.sin(a) * 86);
+      ctx.stroke();
+    }
   } else if (wine.motif === 'mountain') {
-    // Topographic valley contour lines
+    // Refined valley contour engraving
     ctx.strokeStyle = wine.labelAccent;
-    ctx.lineWidth = 3.5;
-    for (let i = 0; i < 6; i++) {
-      const y = -45 + i * 20;
+    ctx.lineWidth = 1.8;
+    for (let i = 0; i < 7; i++) {
+      const y = -46 + i * 17;
       ctx.beginPath();
-      ctx.moveTo(-140, y + 30);
-      ctx.bezierCurveTo(-70, y - 48 + i * 4, 20, y - 34 + i * 3, 70, y - 8 + i * 2);
-      ctx.bezierCurveTo(105, y + 8, 125, y + 20, 140, y + 28);
+      ctx.moveTo(-140, y + 26);
+      ctx.bezierCurveTo(-72, y - 42 + i * 3, 18, y - 30 + i * 2.5, 68, y - 8 + i * 2);
+      ctx.bezierCurveTo(106, y + 8, 124, y + 18, 140, y + 24);
       ctx.stroke();
     }
-    ctx.fillStyle = wine.labelInk;
-    ctx.beginPath();
-    ctx.arc(-62, -62, 18, 0, Math.PI * 2);
-    ctx.fill();
   } else if (wine.motif === 'wind') {
-    // Clean breeze arcs
+    // Fine breeze curves
     ctx.strokeStyle = wine.labelAccent;
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    for (let i = 0; i < 4; i++) {
-      const y = -52 + i * 32;
+    ctx.lineWidth = 1.8;
+    for (let i = 0; i < 5; i++) {
+      const y = -48 + i * 24;
       ctx.beginPath();
-      ctx.moveTo(-125 + i * 10, y);
-      ctx.quadraticCurveTo(-20, y - 34, 65, y);
-      ctx.quadraticCurveTo(115, y + 18, 130 - i * 8, y - 10);
+      ctx.moveTo(-125, y);
+      ctx.quadraticCurveTo(-20, y - 24, 65, y);
+      ctx.quadraticCurveTo(110, y + 14, 128, y - 8);
       ctx.stroke();
     }
-    ctx.fillStyle = wine.labelInk;
-    ctx.beginPath();
-    ctx.arc(82, -62, 11, 0, Math.PI * 2);
-    ctx.fill();
   } else if (wine.motif === 'coral') {
-    // Layered organic petals
-    ctx.fillStyle = wine.labelAccent;
-    for (let i = 0; i < 6; i++) {
+    // Botanical rosette engraving
+    ctx.strokeStyle = wine.labelAccent;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 8; i++) {
       ctx.save();
-      ctx.rotate((i * Math.PI) / 3);
+      ctx.rotate((i * Math.PI) / 4);
       ctx.beginPath();
-      ctx.ellipse(0, -48, 22, 44, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.ellipse(0, -40, 14, 38, 0, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
     }
-    ctx.fillStyle = wine.labelBg;
     ctx.beginPath();
-    ctx.arc(0, 0, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = wine.labelInk;
-    ctx.beginPath();
-    ctx.arc(0, 0, 11, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.stroke();
   } else if (wine.motif === 'bubbles') {
-    // Constellation bubbles
+    // Fine effervescence constellation
     const circles = [
-      [-60, -40, 26],
-      [25, -58, 14],
-      [68, -12, 30],
-      [-28, 24, 18],
-      [18, 46, 12],
-      [-86, 36, 10],
-      [0, -10, 8],
+      [-58, -36, 22],
+      [26, -50, 12],
+      [64, -10, 26],
+      [-26, 22, 16],
+      [18, 42, 11],
+      [-80, 32, 8],
     ];
     ctx.strokeStyle = wine.labelAccent;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 1.6;
     for (const [cx, cy, r] of circles) {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.fillStyle = wine.labelAccent;
-    ctx.beginPath();
-    ctx.arc(25, -58, 6, 0, Math.PI * 2);
-    ctx.arc(-60, -40, 8, 0, Math.PI * 2);
-    ctx.fill();
   } else {
-    // Concentric oak rings
+    // Concentric oak grain rings
     ctx.strokeStyle = wine.labelAccent;
+    ctx.lineWidth = 1.5;
     for (let i = 1; i <= 7; i++) {
-      ctx.lineWidth = i % 2 === 0 ? 3 : 2;
       ctx.beginPath();
-      ctx.ellipse(0, 0, i * 16, i * 13, 0.14, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, i * 16, i * 12, 0.12, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.fillStyle = wine.labelAccent;
-    ctx.beginPath();
-    ctx.arc(0, 0, 8, 0, Math.PI * 2);
-    ctx.fill();
   }
   ctx.restore();
 
-  // Giant bold wine name on front label
+  // Classic estate serif title on front label
   ctx.fillStyle = wine.labelInk;
-  ctx.font = '800 58px "Syne", sans-serif';
-  ctx.fillText(wine.labelLine1, fx, 134);
-  ctx.font = '700 32px "Syne", sans-serif';
+  ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(wine.labelLine1, fx, 146);
+  ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif';
   ctx.fillStyle = wine.labelAccent;
-  ctx.fillText(wine.labelLine2, fx, 174);
+  ctx.fillText(wine.labelLine2, fx, 184);
 
   // Bottom specs
   ctx.fillStyle = wine.labelInk;
-  ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(wine.varietal, fx, 434);
   ctx.font = '500 15px "JetBrains Mono", monospace';
-  ctx.globalAlpha = 0.78;
-  ctx.fillText(`750 ML  ·  ${wine.abv} ALC. VOL.  ·  ${wine.altitude}`, fx, 468);
+  ctx.fillText(`${wine.vintage}  ·  ${wine.altitude}`, fx, 428);
+  ctx.font = '400 13px "JetBrains Mono", monospace';
+  ctx.globalAlpha = 0.72;
+  ctx.fillText(`750 ML  ·  ${wine.abv} ALC. VOL.  ·  ${wine.lot}`, fx, 456);
   ctx.globalAlpha = 1;
 
   // === BACK LABEL (centered around x = 768) ===
-  const bx = 768;
   ctx.textAlign = 'left';
   ctx.fillStyle = wine.labelAccent;
-  ctx.font = '600 15px "JetBrains Mono", monospace';
-  ctx.fillText('CONTRAETIQUETA  ·  NOTAS DE CATA', 572, 70);
+  ctx.font = '500 13px "JetBrains Mono", monospace';
+  ctx.fillText('CONTRAETIQUETA  ·  NOTAS DE CATA', 566, 72);
 
   ctx.fillStyle = wine.labelInk;
-  ctx.font = '700 34px "Syne", sans-serif';
-  ctx.fillText(`${wine.labelLine1} ${wine.labelLine2}`, 572, 118);
+  ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(wine.name, 566, 120);
 
   // Wrapped tasting note text
   ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
