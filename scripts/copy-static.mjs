@@ -5,9 +5,11 @@ const root = process.cwd();
 const output = resolve(root, 'dist');
 const excluded = new Set([
   '.agents', '.git', '.github', '.hallmark', 'dist', 'node_modules', 'scripts', 'work',
-  'src', 'work', 'package.json', 'package-lock.json', 'vite.config.ts',
+  'src', 'package.json', 'package-lock.json', 'vite.config.ts', 'vite.demos.config.ts',
   'tsconfig.json', 'AGENTS.md', 'GEMINI.md', 'base.css', 'tokens.css',
   'astryx-themes.js', 'skills-lock.json', 'DESIGN-CREDITS.md', 'index.html',
+  'portafolio-propuesta.html', 'server.mjs', 'i18n.js', 'activation.js',
+  'style.css', 'app1.jpg', 'app2.jpg',
 ]);
 
 await mkdir(output, {recursive: true});
