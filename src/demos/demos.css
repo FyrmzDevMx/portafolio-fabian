@@ -1,0 +1,1737 @@
+/* Shared reset for the three independent interactive demos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.demo-wrap {
+  inline-size: 100%;
+  max-inline-size: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   1. CASA BRUMA — 360° Interactive Bottle Poster Stage
+   ========================================================= */
+.bodega-page {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: #161412;
+  background-color: #faf7f0;
+}
+
+.bodega-stage {
+  min-block-size: 100dvh;
+  background-color: var(--stage-bg);
+  color: var(--stage-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+  transition-property: background-color, color;
+  transition-duration: 450ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bodega-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bodega-brand {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.bodega-brand-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.bodega-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.bodega-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.bodega-back-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+.bodega-stage-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 29rem) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: 1rem;
+}
+
+.bodega-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.bodega-spin-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bodega-spin-circle {
+  inline-size: clamp(5.2rem, 8.5vw, 7rem);
+  block-size: clamp(5.2rem, 8.5vw, 7rem);
+  border-radius: 50%;
+  background-color: var(--stage-ink);
+  color: var(--stage-bg);
+  display: grid;
+  place-items: center;
+  font-size: clamp(2.4rem, 4vw, 3.25rem);
+  line-height: 1;
+  transition-property: transform;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .bodega-spin-btn:hover .bodega-spin-circle {
+    transform: rotate(90deg) scale(1.04);
+  }
+}
+
+.bodega-spin-btn:active .bodega-spin-circle {
+  transform: scale(0.95);
+}
+
+.bodega-spin-label {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.bodega-drag-hint {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--stage-muted);
+}
+
+.bodega-wine-copy {
+  margin-block-start: 1.25rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bodega-varietal {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--stage-muted);
+}
+
+.bodega-wine-copy h1 {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.bodega-wine-price {
+  margin-block-start: 0.25rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bodega-bottle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: 100%;
+}
+
+.bodega-bottle-canvas {
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  block-size: clamp(24rem, 68dvh, 36rem);
+  cursor: grab;
+  touch-action: pan-y;
+  display: block;
+}
+
+.bodega-bottle-canvas:active {
+  cursor: grabbing;
+}
+
+.bodega-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+
+.bodega-degree-badge {
+  inline-size: clamp(6rem, 9vw, 7.6rem);
+  block-size: clamp(6rem, 9vw, 7.6rem);
+  border-radius: 50%;
+  border: 2px dashed currentColor;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.bodega-degree-num {
+  font-family: "Syne", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bodega-degree-face {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.bodega-spec-mini {
+  display: grid;
+  gap: 0.75rem;
+  text-align: end;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.bodega-spec-mini > div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.bodega-spec-mini span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  opacity: 0.68;
+}
+
+.bodega-spec-mini strong {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.bodega-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block-start: 0.5rem;
+}
+
+.bodega-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--stage-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--stage-ink) 6%, transparent);
+  color: var(--stage-ink);
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+.bodega-pill.is-active {
+  background-color: var(--stage-ink);
+  color: var(--stage-bg);
+  border-color: var(--stage-ink);
+}
+
+.bodega-swatch {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+/* Bodega lower sections */
+.bodega-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c5210;
+  margin-block-end: 0.5rem;
+}
+
+.bodega-pairing {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: #faf7f0;
+}
+
+.bodega-sec-head h2,
+.bodega-cata h2 {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.bodega-sec-head p {
+  margin-block-start: 0.5rem;
+  color: #4f483e;
+  max-inline-size: 56ch;
+}
+
+.bodega-dish-pills {
+  margin-block: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bodega-dish-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #d5cbb8;
+  background-color: #ffffff;
+  color: #1f1b16;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bodega-dish-btn.is-active {
+  background-color: #181512;
+  color: #faf7f0;
+  border-color: #181512;
+}
+
+.bodega-match-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background-color: #ffffff;
+  border: 1px solid #e3dac8;
+  border-radius: 16px;
+}
+
+.bodega-match-tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  margin-block-end: 0.875rem;
+}
+
+.bodega-match-info h3 {
+  font-family: "Syne", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bodega-match-varietal {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: #6b6154;
+  margin-block: 0.25rem 1rem;
+}
+
+.bodega-match-notes,
+.bodega-match-pair {
+  color: #363028;
+  line-height: 1.6;
+  margin-block-end: 0.75rem;
+}
+
+.bodega-stage-cta {
+  margin-block-start: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  border-radius: 8px;
+  background-color: #181512;
+  color: #faf7f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bodega-bars {
+  display: grid;
+  gap: 1.1rem;
+  align-content: center;
+}
+
+.bodega-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #4f483e;
+  margin-block-end: 0.35rem;
+}
+
+.bodega-bar-track {
+  inline-size: 100%;
+  block-size: 0.65rem;
+  background-color: #ece6d9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bodega-bar-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  transition-property: width, background-color;
+  transition-duration: 380ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bodega-gallery {
+  padding-block: 0 clamp(3rem, 5vw, 4.5rem);
+  background-color: #faf7f0;
+}
+
+.bodega-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.bodega-gallery figure {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bodega-gallery img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.bodega-gallery figcaption {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #5c5347;
+}
+
+.bodega-cata {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: #161412;
+  color: #faf6ee;
+}
+
+.bodega-cata .bodega-eyebrow {
+  color: #f4be18;
+}
+
+.bodega-cata-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.9fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.bodega-cata-lead {
+  color: #c9c0b1;
+  margin-block: 0.75rem 1.75rem;
+  max-inline-size: 54ch;
+}
+
+.bodega-flights {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bodega-flight-card {
+  width: 100%;
+  text-align: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #35302a;
+  background-color: #1e1b18;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bodega-flight-card.is-active {
+  border-color: #f4be18;
+  background-color: #262119;
+}
+
+.bodega-flight-card strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.bodega-flight-card p {
+  font-size: 0.86rem;
+  color: #b7ae9f;
+  margin-block-start: 0.25rem;
+}
+
+.bodega-flight-card > span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88rem;
+  color: #f4be18;
+  white-space: nowrap;
+}
+
+.bodega-summary-card {
+  background-color: #201c18;
+  border: 1px solid #3b342c;
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.bodega-summary-card h3 {
+  font-family: "Syne", sans-serif;
+  font-size: 1.35rem;
+}
+
+.bodega-control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid #322c25;
+  font-size: 0.9rem;
+}
+
+.bodega-control-row input[type="date"] {
+  background-color: #161412;
+  color: #faf6ee;
+  border: 1px solid #4a4238;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.bodega-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bodega-stepper button {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 6px;
+  border: 1px solid #52493f;
+  background: #161412;
+  color: #faf6ee;
+  cursor: pointer;
+}
+
+.bodega-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid #322c25;
+}
+
+.bodega-total-row strong {
+  font-family: "Syne", sans-serif;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #f4be18;
+}
+
+.bodega-book-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 2.9rem;
+  border-radius: 8px;
+  background-color: #f4be18;
+  color: #161412;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bodega-disclaimer {
+  font-size: 0.78rem;
+  color: #9e9587;
+  text-align: center;
+}
+
+.bodega-footer {
+  background-color: #100e0c;
+  color: #bfb5a5;
+  padding-block: 1.25rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+}
+
+.bodega-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bodega-footer a {
+  color: #faf6ee;
+}
+
+/* =========================================================
+   2. CLÍNICA NIDO — Botanical Wellness Map & Pass Builder
+   ========================================================= */
+.vet-page {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: #f3f5ef;
+  color: #183128;
+  min-block-size: 100dvh;
+}
+
+.vet-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background-color: rgba(243, 245, 239, 0.92);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid #d7dfd0;
+}
+
+.vet-header-inner {
+  min-block-size: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vet-brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #183128;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vet-brand-dot {
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border-radius: 50%;
+  background-color: #d8673b;
+}
+
+.vet-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.vet-nav a {
+  color: #2f4f42;
+  text-decoration: none;
+}
+
+.vet-back-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #bdcab5;
+  border-radius: 999px;
+}
+
+.vet-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #b84d25;
+  margin-block-end: 0.625rem;
+}
+
+.vet-hero {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.vet-hero h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.vet-lead {
+  margin-block-start: 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #3f584d;
+  max-inline-size: 52ch;
+}
+
+.vet-lead-sm {
+  margin-block: 0.5rem 1.25rem;
+  color: #3f584d;
+  line-height: 1.55;
+}
+
+.vet-hero-actions {
+  margin-block-start: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.vet-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.85rem;
+  padding: 0.65rem 1.25rem;
+  background-color: #183128;
+  color: #f8faf5;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.vet-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.85rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid #b4c2ab;
+  color: #183128;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.vet-hero-photo {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #d7dfd0;
+}
+
+.vet-hero-photo img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.vet-map-section {
+  background-color: #ffffff;
+  border-block: 1px solid #dce3d5;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.vet-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+  margin-block-end: 2rem;
+}
+
+.vet-sec-head h2,
+.vet-pass-form h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.vet-segmented {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background-color: #eef2e8;
+  border: 1px solid #d7dfd0;
+}
+
+.vet-segmented button {
+  border: 0;
+  background: transparent;
+  color: #365044;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vet-segmented button.is-active {
+  background-color: #183128;
+  color: #ffffff;
+}
+
+.vet-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.vet-diagram-card {
+  background-color: #f6f8f2;
+  border: 1px solid #dce3d5;
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.vet-diagram-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8dc;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.vet-animal-svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.vet-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: #183128;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(24, 49, 40, 0.24);
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: 180ms;
+}
+
+.vet-hotspot.is-active {
+  background-color: #d8673b;
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow: 0 0 0 8px rgba(216, 103, 59, 0.24);
+}
+
+.vet-hotspot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.vet-pill {
+  border: 1px solid #d5decb;
+  background-color: #ffffff;
+  color: #244034;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vet-pill strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: #b84d25;
+  margin-inline-end: 0.25rem;
+}
+
+.vet-pill.is-active {
+  background-color: #183128;
+  border-color: #183128;
+  color: #ffffff;
+}
+
+.vet-pill.is-active strong {
+  color: #f6b394;
+}
+
+.vet-info-card {
+  background-color: #f6f8f2;
+  border: 1px solid #dce3d5;
+  border-radius: 20px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.vet-card-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: #b84d25;
+}
+
+.vet-info-card h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.vet-info-desc {
+  color: #365044;
+  line-height: 1.6;
+}
+
+.vet-info-row {
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid #dce3d5;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.vet-info-row span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b7265;
+}
+
+.vet-info-row p {
+  font-size: 0.92rem;
+  color: #30493e;
+}
+
+.vet-annual-plan {
+  background-color: #ffffff;
+  border: 1px solid #dce3d5;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+.vet-annual-plan h4 {
+  font-size: 0.9rem;
+  margin-block-end: 0.65rem;
+}
+
+.vet-annual-plan ul {
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #344d42;
+}
+
+/* Visit pass builder */
+.vet-pass-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.vet-pass-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.85fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.vet-field {
+  margin-block-end: 1.35rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.vet-field label,
+.vet-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.vet-field input[type="text"] {
+  min-block-size: 2.9rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #becbb4;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #183128;
+  font-size: 1rem;
+}
+
+.vet-option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vet-choice {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #c3cfb9;
+  background-color: #ffffff;
+  color: #213c30;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vet-choice.is-active {
+  background-color: #d8673b;
+  border-color: #d8673b;
+  color: #ffffff;
+}
+
+.vet-service-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.vet-service-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #c8d3be;
+  background-color: #ffffff;
+  color: #183128;
+  cursor: pointer;
+  text-align: start;
+}
+
+.vet-service-btn strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.vet-service-btn small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: #5c7266;
+}
+
+.vet-service-btn.is-active {
+  border-color: #183128;
+  background-color: #eaf0e4;
+}
+
+.vet-price {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vet-ticket {
+  background-color: #ffffff;
+  border: 1.5px dashed #a7b89c;
+  border-radius: 20px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.vet-ticket-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: #b84d25;
+}
+
+.vet-ticket h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.vet-ticket-sub {
+  font-size: 0.88rem;
+  color: #53695e;
+  margin-block-start: -0.5rem;
+}
+
+.vet-ticket-dl {
+  display: grid;
+  gap: 0.7rem;
+  padding-block: 1rem;
+  border-block: 1px solid #dfe5d9;
+}
+
+.vet-ticket-dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.vet-ticket-dl dt {
+  color: #586f63;
+}
+
+.vet-ticket-dl dd {
+  font-weight: 600;
+  text-align: end;
+}
+
+.vet-ticket-price {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  color: #b84d25;
+}
+
+.vet-ticket-cta {
+  inline-size: 100%;
+}
+
+.vet-disclaimer {
+  font-size: 0.76rem;
+  color: #61776b;
+  text-align: center;
+}
+
+.vet-footer {
+  border-block-start: 1px solid #d7dfd0;
+  padding-block: 1.25rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #50665a;
+}
+
+.vet-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vet-footer a {
+  color: #183128;
+}
+
+/* =========================================================
+   3. CASA LUMBRE — Sun-Arc Atmosphere & Architectural Plan
+   ========================================================= */
+.hotel-page {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--hotel-bg);
+  color: var(--hotel-ink);
+  min-block-size: 100dvh;
+  transition-property: background-color, color;
+  transition-duration: 300ms;
+}
+
+.hotel-header {
+  border-block-end: 1px solid var(--hotel-border);
+}
+
+.hotel-header-inner {
+  min-block-size: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hotel-brand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hotel-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.hotel-nav a {
+  color: var(--hotel-muted);
+  text-decoration: none;
+}
+
+.hotel-back-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--hotel-border);
+  border-radius: 999px;
+  color: var(--hotel-ink) !important;
+}
+
+.hotel-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hotel-accent);
+  margin-block-end: 0.65rem;
+}
+
+.hotel-hero {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.hotel-hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.hotel-lead {
+  margin-block: 1rem 1.75rem;
+  color: var(--hotel-muted);
+  line-height: 1.6;
+  max-inline-size: 46ch;
+}
+
+.hotel-dial-card {
+  background-color: var(--hotel-surface);
+  border: 1px solid var(--hotel-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hotel-arc-svg {
+  inline-size: 100%;
+  max-inline-size: 18rem;
+  margin-inline: auto;
+}
+
+.hotel-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.hotel-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotel-temp {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--hotel-accent);
+}
+
+.hotel-readout p {
+  inline-size: 100%;
+  font-size: 0.9rem;
+  color: var(--hotel-muted);
+}
+
+.hotel-slider-label {
+  display: grid;
+  gap: 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hotel-muted);
+}
+
+.hotel-slider-label input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--hotel-accent);
+  cursor: pointer;
+}
+
+.hotel-moment-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hotel-moment-btns button {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--hotel-border);
+  background: transparent;
+  color: var(--hotel-ink);
+  cursor: pointer;
+}
+
+.hotel-moment-btns button.is-active {
+  background-color: var(--hotel-accent);
+  border-color: var(--hotel-accent);
+  color: #ffffff;
+}
+
+.hotel-hero-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--hotel-border);
+}
+
+.hotel-hero-frame img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hotel-pergola-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -28deg,
+    rgba(16, 14, 12, 0.72) 0px,
+    rgba(16, 14, 12, 0.72) 18px,
+    transparent 18px,
+    transparent 56px
+  );
+  transition-property: opacity, background-position-x;
+  transition-duration: 280ms;
+}
+
+/* Floorplan & Stay Folio */
+.hotel-plan-section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-block-start: 1px solid var(--hotel-border);
+}
+
+.hotel-sec-head {
+  margin-block-end: 2rem;
+}
+
+.hotel-sec-head h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+}
+
+.hotel-sec-head p {
+  margin-block-start: 0.4rem;
+  color: var(--hotel-muted);
+}
+
+.hotel-plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.hotel-blueprint-card {
+  background-color: var(--hotel-surface);
+  border: 1px solid var(--hotel-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hotel-blueprint-svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.hotel-wing-group {
+  cursor: pointer;
+}
+
+.hotel-wing-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hotel-wing-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.hotel-plan-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+  opacity: 0.65;
+}
+
+.hotel-suite-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.hotel-suite-tabs button {
+  text-align: start;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--hotel-border);
+  background: transparent;
+  color: var(--hotel-ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.hotel-suite-tabs button span {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--hotel-accent);
+  margin-inline-end: 0.25rem;
+}
+
+.hotel-suite-tabs button.is-active {
+  border-color: var(--hotel-accent);
+  background-color: color-mix(in srgb, var(--hotel-accent) 12%, transparent);
+}
+
+.hotel-detail-col {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hotel-suite-card {
+  background-color: var(--hotel-surface);
+  border: 1px solid var(--hotel-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hotel-suite-card img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hotel-suite-body {
+  padding: 1.4rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hotel-suite-body h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+.hotel-suite-body p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--hotel-muted);
+}
+
+.hotel-features {
+  list-style: none;
+  padding: 0;
+  margin-block-start: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hotel-features li {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--hotel-border);
+}
+
+.hotel-folio-card {
+  background-color: var(--hotel-surface);
+  border: 1px solid var(--hotel-border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hotel-folio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+}
+
+.hotel-steppers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.hotel-step-box {
+  border: 1px solid var(--hotel-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.hotel-step-box > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hotel-step-box button {
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--hotel-border);
+  background: transparent;
+  color: var(--hotel-ink);
+  cursor: pointer;
+}
+
+.hotel-addons {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hotel-addon-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.hotel-addon-item input {
+  accent-color: var(--hotel-accent);
+}
+
+.hotel-addon-item strong {
+  margin-inline-start: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotel-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--hotel-border);
+}
+
+.hotel-total strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotel-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 2.85rem;
+  border-radius: 8px;
+  background-color: var(--hotel-accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hotel-disclaimer {
+  font-size: 0.76rem;
+  color: var(--hotel-muted);
+  text-align: center;
+}
+
+.hotel-footer {
+  border-block-start: 1px solid var(--hotel-border);
+  padding-block: 1.25rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--hotel-muted);
+}
+
+.hotel-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hotel-footer a {
+  color: var(--hotel-ink);
+}
+
+/* Responsive across all 3 demos */
+@media (max-width: 60rem) {
+  .bodega-stage-grid,
+  .bodega-match-card,
+  .bodega-cata-grid,
+  .vet-hero,
+  .vet-map-grid,
+  .vet-pass-grid,
+  .hotel-hero,
+  .hotel-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bodega-left-col {
+    order: 2;
+    align-items: center;
+    text-align: center;
+  }
+
+  .bodega-bottle-wrap {
+    order: 1;
+  }
+
+  .bodega-right-col {
+    order: 3;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .bodega-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 38rem) {
+  .hotel-suite-tabs,
+  .hotel-steppers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
