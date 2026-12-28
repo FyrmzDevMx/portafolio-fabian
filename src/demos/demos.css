@@ -1219,480 +1219,875 @@ input {
 }
 
 /* =========================================================
-   3. CASA LUMBRE — Sun-Arc Atmosphere & Architectural Plan
+   3. LUMBRE CONTABLE — Hotel Accounting WebApp
    ========================================================= */
-.hotel-page {
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.acct-page {
+  --acct-bg: #f6f7f9;
+  --acct-surface: #ffffff;
+  --acct-subtle: #f1f3f6;
+  --acct-border: #e3e6ec;
+  --acct-border-strong: #c8ceda;
+  --acct-ink: #111827;
+  --acct-muted: #5a6475;
+  --acct-primary: #1e40af;
+  --acct-primary-hover: #1e3a8a;
+  --acct-income: #166534;
+  --acct-income-bg: #ecfdf3;
+  --acct-expense: #991b1b;
+  --acct-expense-bg: #fef2f2;
+  --acct-warn: #9a3412;
+  --acct-warn-bg: #fff7ed;
+
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--hotel-bg);
-  color: var(--hotel-ink);
+  background-color: var(--acct-bg);
+  color: var(--acct-ink);
   min-block-size: 100dvh;
-  transition-property: background-color, color;
-  transition-duration: 300ms;
+  display: flex;
+  flex-direction: column;
 }
 
-.hotel-header {
-  border-block-end: 1px solid var(--hotel-border);
+.acct-wrap {
+  inline-size: 100%;
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
-.hotel-header-inner {
+.acct-header {
+  background-color: var(--acct-surface);
+  border-block-end: 1px solid var(--acct-border);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+}
+
+.acct-header-inner {
   min-block-size: 4.25rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.6rem;
+}
+
+.acct-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.acct-logo-mark {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 7px;
+  background-color: var(--acct-primary);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.acct-brand {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.acct-property {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--acct-muted);
+}
+
+.acct-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.acct-period-label select,
+.acct-filters input,
+.acct-filters select,
+.acct-custom-charge input,
+.acct-settle-box select,
+.acct-cash-count input,
+.acct-dialog-form input:not([type="checkbox"]),
+.acct-dialog-form select {
+  font: inherit;
+  font-size: 0.92rem;
+  min-block-size: 2.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--acct-border-strong);
+  border-radius: 6px;
+  background-color: var(--acct-surface);
+  color: var(--acct-ink);
+}
+
+.acct-btn-primary,
+.acct-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.35rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+  transition-duration: 140ms;
+}
+
+.acct-btn-primary {
+  background-color: var(--acct-primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.acct-btn-secondary {
+  background-color: var(--acct-surface);
+  color: var(--acct-ink);
+  border: 1px solid var(--acct-border-strong);
+}
+
+.acct-btn-full {
+  inline-size: 100%;
+  min-block-size: 2.6rem;
+}
+
+@media (hover: hover) {
+  .acct-btn-primary:hover {
+    background-color: var(--acct-primary-hover);
+  }
+  .acct-btn-secondary:hover {
+    background-color: var(--acct-subtle);
+  }
+}
+
+.acct-back-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--acct-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--acct-border);
+  white-space: nowrap;
+}
+
+.acct-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  margin-block-start: 0.15rem;
+}
+
+.acct-tabs button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--acct-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-block-end: 2px solid transparent;
+}
+
+.acct-tabs button.is-active {
+  color: var(--acct-primary);
+  border-block-end-color: var(--acct-primary);
+}
+
+.acct-tab-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  background-color: var(--acct-subtle);
+  color: var(--acct-ink);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acct-main {
+  flex: 1;
+  padding-block: 1.5rem 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.acct-toast {
+  background-color: var(--acct-ink);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+}
+
+.acct-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.acct-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.hotel-brand {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  color: inherit;
+.acct-kpi-card {
+  background-color: var(--acct-surface);
+  border: 1px solid var(--acct-border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  display: grid;
+  gap: 0.35rem;
 }
 
-.hotel-nav {
+.acct-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--acct-muted);
+}
+
+.acct-kpi-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.acct-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--acct-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-income {
+  color: var(--acct-income);
+}
+
+.is-expense {
+  color: var(--acct-expense);
+}
+
+.acct-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.acct-card {
+  background-color: var(--acct-surface);
+  border: 1px solid var(--acct-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.acct-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.acct-card-head h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.acct-mono,
+.acct-mono-strong,
+.acct-mono-muted {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.acct-mono-strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.acct-mono-muted {
+  font-size: 0.74rem;
+  color: var(--acct-muted);
+}
+
+.acct-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  background-color: var(--acct-subtle);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  color: var(--acct-ink);
+}
+
+.acct-bars {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.acct-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-block-end: 0.3rem;
+}
+
+.acct-bar-label strong {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.acct-bar-track {
+  inline-size: 100%;
+  block-size: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--acct-subtle);
+  overflow: hidden;
+}
+
+.acct-bar-fill {
+  block-size: 100%;
+  border-radius: 999px;
+}
+
+.acct-bar-fill.is-income {
+  background-color: var(--acct-income);
+}
+
+.acct-bar-fill.is-expense {
+  background-color: var(--acct-expense);
+}
+
+.acct-channel-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.acct-channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--acct-border);
+}
+
+.acct-channel-row:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.acct-channel-row strong {
+  font-size: 0.9rem;
+}
+
+.acct-channel-row p {
+  font-size: 0.78rem;
+  color: var(--acct-muted);
+}
+
+.acct-channel-right {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 0.75rem;
+}
+
+.acct-pill,
+.acct-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.acct-badge-btn {
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.acct-pill.is-ok,
+.acct-badge-btn.is-ok {
+  background-color: var(--acct-income-bg);
+  color: var(--acct-income);
+}
+
+.acct-pill.is-warn,
+.acct-badge-btn.is-warn {
+  background-color: var(--acct-warn-bg);
+  color: var(--acct-warn);
+  border-color: #fed7aa;
+}
+
+/* Folios master-detail */
+.acct-folios-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.acct-folio-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.acct-folio-item {
+  width: 100%;
+  text-align: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--acct-border);
+  border-radius: 8px;
+  background-color: var(--acct-surface);
+  color: var(--acct-ink);
+  cursor: pointer;
+}
+
+.acct-folio-item.is-active {
+  border-color: var(--acct-primary);
+  background-color: #eff6ff;
+}
+
+.acct-folio-item strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-block-start: 0.2rem;
+}
+
+.acct-folio-item p {
+  font-size: 0.78rem;
+  color: var(--acct-muted);
+}
+
+.acct-folio-item-right {
+  display: grid;
+  justify-items: end;
+  gap: 0.3rem;
+}
+
+.acct-folio-lines {
+  display: grid;
+  gap: 0.55rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--acct-border);
+}
+
+.acct-folio-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
   font-size: 0.88rem;
 }
 
-.hotel-nav a {
-  color: var(--hotel-muted);
-  text-decoration: none;
+.acct-folio-line small {
+  color: var(--acct-muted);
 }
 
-.hotel-back-link {
+.acct-tax-summary {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.acct-tax-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.acct-tax-summary dt {
+  color: var(--acct-muted);
+}
+
+.acct-tax-summary dd {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--hotel-border);
-  border-radius: 999px;
-  color: var(--hotel-ink) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
-.hotel-eyebrow {
+.acct-tax-total {
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--acct-border);
+  font-size: 1rem !important;
+}
+
+.acct-tax-total dt,
+.acct-tax-total dd {
+  color: var(--acct-ink) !important;
+  font-weight: 700 !important;
+}
+
+.acct-folio-actions {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.acct-mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--acct-muted);
+  margin-block-end: 0.4rem;
+}
+
+.acct-quick-charges > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.acct-quick-charges button {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--acct-border-strong);
+  border-radius: 6px;
+  background-color: var(--acct-surface);
+  color: var(--acct-ink);
+  cursor: pointer;
+}
+
+.acct-custom-charge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(5.5rem, 0.7fr) auto;
+  gap: 0.45rem;
+}
+
+.acct-settle-box {
+  padding: 0.9rem;
+  border-radius: 8px;
+  background-color: var(--acct-subtle);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.acct-settle-box > label:not(.acct-check) {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.acct-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.acct-check input {
+  accent-color: var(--acct-primary);
+}
+
+.acct-settled-note {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background-color: var(--acct-income-bg);
+  color: var(--acct-income);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+/* Filters & Responsive Table (Modern Web Guidance pattern) */
+.acct-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  gap: 0.6rem;
+}
+
+.acct-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 72dvh);
+  container-type: inline-size;
+  border: 1px solid var(--acct-border);
+  border-radius: 8px;
+}
+
+.acct-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  --l1: "Póliza";
+  --l2: "Fecha";
+  --l3: "Cuenta";
+  --l4: "Concepto";
+  --l5: "Método";
+  --l6: "CFDI";
+  --l7: "Importe";
+}
+
+.acct-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--acct-subtle);
+}
+
+.acct-table th,
+.acct-table td {
+  padding: 0.68rem 0.8rem;
+  text-align: start;
+  border-block-end: 1px solid var(--acct-border);
+  vertical-align: middle;
+}
+
+.acct-table thead th {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--hotel-accent);
-  margin-block-end: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--acct-muted);
+  white-space: nowrap;
 }
 
-.hotel-hero {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+.acct-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--acct-surface);
+  white-space: nowrap;
+}
+
+.acct-table .is-num {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.acct-empty {
+  text-align: center !important;
+  color: var(--acct-muted);
+  padding: 2rem !important;
+}
+
+@container (width < 640px) {
+  .acct-table,
+  .acct-table thead,
+  .acct-table tbody,
+  .acct-table tr,
+  .acct-table th,
+  .acct-table td {
+    display: block;
+  }
+
+  .acct-table thead {
+    display: none;
+  }
+
+  .acct-table tr {
+    margin: 0.65rem;
+    border: 1px solid var(--acct-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .acct-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background-color: var(--acct-subtle);
+  }
+
+  .acct-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: end;
+  }
+
+  .acct-table td:nth-child(2)::before { content: var(--l2); color: var(--acct-muted); font-weight: 600; }
+  .acct-table td:nth-child(3)::before { content: var(--l3); color: var(--acct-muted); font-weight: 600; }
+  .acct-table td:nth-child(4)::before { content: var(--l4); color: var(--acct-muted); font-weight: 600; }
+  .acct-table td:nth-child(5)::before { content: var(--l5); color: var(--acct-muted); font-weight: 600; }
+  .acct-table td:nth-child(6)::before { content: var(--l6); color: var(--acct-muted); font-weight: 600; }
+  .acct-table td:nth-child(7)::before { content: var(--l7); color: var(--acct-muted); font-weight: 600; }
+}
+
+/* Corte de caja */
+.acct-note {
+  font-size: 0.8rem;
+  color: var(--acct-muted);
+  line-height: 1.5;
+}
+
+.acct-cash-count {
+  padding: 0.9rem;
+  border-radius: 8px;
+  background-color: var(--acct-subtle);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
+  gap: 0.5rem;
 }
 
-.hotel-hero h1 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.6rem, 5vw, 4.2rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+.acct-cash-count label {
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
-.hotel-lead {
-  margin-block: 1rem 1.75rem;
-  color: var(--hotel-muted);
-  line-height: 1.6;
-  max-inline-size: 46ch;
+.acct-diff-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
 }
 
-.hotel-dial-card {
-  background-color: var(--hotel-surface);
-  border: 1px solid var(--hotel-border);
-  border-radius: 16px;
-  padding: 1.25rem 1.4rem;
+.acct-diff-badge.is-ok {
+  background-color: var(--acct-income-bg);
+  color: var(--acct-income);
+}
+
+.acct-diff-badge.is-warn {
+  background-color: var(--acct-warn-bg);
+  color: var(--acct-warn);
+}
+
+.acct-diff-badge.is-err {
+  background-color: var(--acct-expense-bg);
+  color: var(--acct-expense);
+}
+
+/* Modal dialog */
+.acct-dialog {
+  inline-size: min(92vw, 32rem);
+  padding: 0;
+  border: 1px solid var(--acct-border);
+  border-radius: 12px;
+  background-color: var(--acct-surface);
+  color: var(--acct-ink);
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.2);
+}
+
+.acct-dialog::backdrop {
+  background-color: rgba(17, 24, 39, 0.45);
+}
+
+.acct-dialog-form {
+  padding: 1.35rem;
   display: grid;
   gap: 0.9rem;
 }
 
-.hotel-arc-svg {
-  inline-size: 100%;
-  max-inline-size: 18rem;
-  margin-inline: auto;
-}
-
-.hotel-readout {
+.acct-dialog-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.hotel-clock {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 1.55rem;
-  font-variant-numeric: tabular-nums;
+.acct-dialog-head h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
-.hotel-temp {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--hotel-accent);
-}
-
-.hotel-readout p {
-  inline-size: 100%;
-  font-size: 0.9rem;
-  color: var(--hotel-muted);
-}
-
-.hotel-slider-label {
-  display: grid;
-  gap: 0.4rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--hotel-muted);
-}
-
-.hotel-slider-label input[type="range"] {
-  inline-size: 100%;
-  accent-color: var(--hotel-accent);
-  cursor: pointer;
-}
-
-.hotel-moment-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.hotel-moment-btns button {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  padding: 0.38rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--hotel-border);
+.acct-icon-close {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--acct-border);
+  border-radius: 6px;
   background: transparent;
-  color: var(--hotel-ink);
+  color: var(--acct-ink);
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-.hotel-moment-btns button.is-active {
-  background-color: var(--hotel-accent);
-  border-color: var(--hotel-accent);
-  color: #ffffff;
-}
-
-.hotel-hero-frame {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--hotel-border);
-}
-
-.hotel-hero-frame img {
-  inline-size: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.hotel-pergola-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    -28deg,
-    rgba(16, 14, 12, 0.72) 0px,
-    rgba(16, 14, 12, 0.72) 18px,
-    transparent 18px,
-    transparent 56px
-  );
-  transition-property: opacity, background-position-x;
-  transition-duration: 280ms;
-}
-
-/* Floorplan & Stay Folio */
-.hotel-plan-section {
-  padding-block: clamp(3rem, 6vw, 5.5rem);
-  border-block-start: 1px solid var(--hotel-border);
-}
-
-.hotel-sec-head {
-  margin-block-end: 2rem;
-}
-
-.hotel-sec-head h2 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  font-weight: 500;
-}
-
-.hotel-sec-head p {
-  margin-block-start: 0.4rem;
-  color: var(--hotel-muted);
-}
-
-.hotel-plan-grid {
+.acct-dialog-form > label,
+.acct-dialog-grid label {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.hotel-blueprint-card {
-  background-color: var(--hotel-surface);
-  border: 1px solid var(--hotel-border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  display: grid;
-  gap: 1.25rem;
-}
-
-.hotel-blueprint-svg {
-  inline-size: 100%;
-  block-size: auto;
-}
-
-.hotel-wing-group {
-  cursor: pointer;
-}
-
-.hotel-wing-code {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
+  gap: 0.3rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 
-.hotel-wing-name {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 11px;
-  opacity: 0.85;
-}
-
-.hotel-plan-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  fill: currentColor;
-  opacity: 0.65;
-}
-
-.hotel-suite-tabs {
+.acct-dialog-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
-.hotel-suite-tabs button {
-  text-align: start;
-  padding: 0.55rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid var(--hotel-border);
-  background: transparent;
-  color: var(--hotel-ink);
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.hotel-suite-tabs button span {
-  font-family: "JetBrains Mono", monospace;
-  color: var(--hotel-accent);
-  margin-inline-end: 0.25rem;
-}
-
-.hotel-suite-tabs button.is-active {
-  border-color: var(--hotel-accent);
-  background-color: color-mix(in srgb, var(--hotel-accent) 12%, transparent);
-}
-
-.hotel-detail-col {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.hotel-suite-card {
-  background-color: var(--hotel-surface);
-  border: 1px solid var(--hotel-border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.hotel-suite-card img {
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.hotel-suite-body {
-  padding: 1.4rem;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.hotel-suite-body h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.9rem;
-  font-weight: 500;
-}
-
-.hotel-suite-body p {
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--hotel-muted);
-}
-
-.hotel-features {
-  list-style: none;
-  padding: 0;
-  margin-block-start: 0.4rem;
+.acct-checks-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.hotel-features li {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  padding: 0.25rem 0.55rem;
-  border-radius: 4px;
-  border: 1px solid var(--hotel-border);
-}
-
-.hotel-folio-card {
-  background-color: var(--hotel-surface);
-  border: 1px solid var(--hotel-border);
-  border-radius: 16px;
-  padding: 1.4rem;
-  display: grid;
   gap: 1rem;
 }
 
-.hotel-folio-head {
+.acct-dialog-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-}
-
-.hotel-steppers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.hotel-step-box {
-  border: 1px solid var(--hotel-border);
-  border-radius: 10px;
-  padding: 0.65rem 0.8rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.85rem;
-}
-
-.hotel-step-box > div {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.hotel-step-box button {
-  inline-size: 1.8rem;
-  block-size: 1.8rem;
-  border-radius: 6px;
-  border: 1px solid var(--hotel-border);
-  background: transparent;
-  color: var(--hotel-ink);
-  cursor: pointer;
-}
-
-.hotel-addons {
-  display: grid;
+  justify-content: flex-end;
   gap: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--acct-border);
 }
 
-.hotel-addon-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
-.hotel-addon-item input {
-  accent-color: var(--hotel-accent);
-}
-
-.hotel-addon-item strong {
-  margin-inline-start: auto;
+.acct-footer {
+  border-block-start: 1px solid var(--acct-border);
+  background-color: var(--acct-surface);
+  padding-block: 1rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.hotel-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-block-start: 0.85rem;
-  border-block-start: 1px solid var(--hotel-border);
-}
-
-.hotel-total strong {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 2rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.hotel-cta {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-block-size: 2.85rem;
-  border-radius: 8px;
-  background-color: var(--hotel-accent);
-  color: #ffffff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.hotel-disclaimer {
   font-size: 0.76rem;
-  color: var(--hotel-muted);
-  text-align: center;
+  color: var(--acct-muted);
 }
 
-.hotel-footer {
-  border-block-start: 1px solid var(--hotel-border);
-  padding-block: 1.25rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  color: var(--hotel-muted);
-}
-
-.hotel-footer-inner {
+.acct-footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.hotel-footer a {
-  color: var(--hotel-ink);
+.acct-footer a {
+  color: var(--acct-ink);
 }
 
 /* Responsive across all 3 demos */
 @media (max-width: 60rem) {
+  .acct-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .bodega-stage-grid,
   .bodega-match-card,
   .bodega-cata-grid,
   .vet-hero,
   .vet-map-grid,
   .vet-pass-grid,
-  .hotel-hero,
-  .hotel-plan-grid {
+  .acct-two-col,
+  .acct-folios-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1720,8 +2115,11 @@ input {
 }
 
 @media (max-width: 38rem) {
-  .hotel-suite-tabs,
-  .hotel-steppers {
+  .acct-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .acct-filters,
+  .acct-dialog-grid,
+  .acct-custom-charge {
     grid-template-columns: minmax(0, 1fr);
   }
 }

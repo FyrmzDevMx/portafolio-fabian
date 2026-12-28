@@ -93,11 +93,11 @@ const WEB_SAMPLES = [
     alt: 'Demo interactiva de Clínica Nido con mapa anatómico de bienestar',
   },
   {
-    title: 'Casa Lumbre · Hotel',
-    kind: 'Luz día/noche y plano arquitectónico',
+    title: 'Lumbre Contable · Sistema Hotelero',
+    kind: 'WebApp contable: folios, libro diario, caja e IVA/ISH',
     href: 'ejemplos/hotel/',
     image: 'portfolio-assets/demo-hotel.png',
-    alt: 'Demo interactiva de Casa Lumbre con control solar y plano de suites',
+    alt: 'Demo interactiva de aplicación web contable para un hotel',
   },
 ];
 
