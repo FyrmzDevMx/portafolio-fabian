@@ -451,42 +451,6 @@ export default function Home() {
             </div>
           </article>
 
-          <div className="secondary-projects">
-            <article className="project-row">
-              <p className="project-category">Rendimiento y configuración</p>
-              <h3>MeritoCraftFps-</h3>
-              <p>
-                Versión optimizada de MeritoCraft enfocada en estabilidad, reducción de carga y
-                mejoras de FPS.
-              </p>
-              <a
-                className="inline-link"
-                href="https://github.com/FyrmzDevMx/MeritoCraftFps-"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver repositorio en GitHub ↗
-              </a>
-            </article>
-
-            <article className="project-row">
-              <p className="project-category">Web · React · TypeScript · GitHub Actions</p>
-              <h3>fyramirez.dev</h3>
-              <p>
-                Código fuente de este sitio personal, sus demos estáticas y su pipeline de
-                despliegue continuo.
-              </p>
-              <a
-                className="inline-link"
-                href="https://github.com/FyrmzDevMx/portafolio-fabian"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver código fuente ↗
-              </a>
-            </article>
-          </div>
-
           <p className="section-footer-link">
             <a
               className="inline-link"
