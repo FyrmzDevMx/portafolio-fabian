@@ -105,31 +105,56 @@ const WEB_TIERS = [
   {
     id: 'basica',
     name: 'Básica',
-    price: '$1,499 MXN',
+    planValue: 'Sitio web — Básica',
+    price: 'desde $1,499 MXN',
+    cta: 'Cotizar este alcance',
     summary:
       'Página informativa adaptable, secciones de servicios, ubicación y contacto directo / WhatsApp.',
   },
   {
     id: 'catalogo',
     name: 'Negocio / Catálogo',
-    price: '$2,999 MXN',
+    planValue: 'Sitio web — Negocio / Catálogo',
+    price: 'desde $2,999 MXN',
+    cta: 'Cotizar este alcance',
     summary:
       'Todo lo anterior más catálogo organizado por categorías y formulario de consulta.',
   },
   {
     id: 'tienda',
     name: 'Tienda en línea',
-    price: '$5,499 MXN',
+    planValue: 'Sitio web — Tienda en línea',
+    price: 'desde $5,499 MXN',
+    cta: 'Cotizar este alcance',
     summary:
       'Catálogo con carrito e integración de cobro con proveedor de pagos.',
+  },
+  {
+    id: 'sistemas',
+    name: 'Sistemas internos y paneles web',
+    planValue: 'Sistema o aplicación a medida',
+    price: 'según alcance',
+    cta: 'Cotizar proyecto',
+    summary:
+      'Paneles administrativos, control de inventario u operaciones, bases de datos e integración de APIs a la medida de tu flujo.',
+  },
+  {
+    id: 'apps',
+    name: 'Aplicaciones y automatización',
+    planValue: 'Sistema o aplicación a medida',
+    price: 'según alcance',
+    cta: 'Cotizar proyecto',
+    summary:
+      'WebApps instalables (PWA), software de escritorio / Linux, bots y automatización de procesos.',
   },
 ];
 
 const PLAN_OPTIONS = [
-  'Básica',
-  'Negocio / Catálogo',
-  'Tienda en línea',
-  'Aún no lo sé / recomiéndame',
+  'Sitio web — Básica',
+  'Sitio web — Negocio / Catálogo',
+  'Sitio web — Tienda en línea',
+  'Sistema o aplicación a medida',
+  'Otro / recomiéndame',
 ];
 
 type FormErrors = {
@@ -143,7 +168,7 @@ export default function Home() {
   const [copyStatus, setCopyStatus] = useState('');
 
   // Quote form state (secondary section)
-  const [selectedPlan, setSelectedPlan] = useState('Aún no lo sé / recomiéndame');
+  const [selectedPlan, setSelectedPlan] = useState('Otro / recomiéndame');
   const [projectName, setProjectName] = useState('');
   const [replyEmail, setReplyEmail] = useState('');
   const [projectDetails, setProjectDetails] = useState('');
@@ -164,7 +189,7 @@ export default function Home() {
       return 'Escribe un correo válido, por ejemplo nombre@dominio.com.';
     }
     if (field === 'details' && !trimmed) {
-      return 'Cuéntame brevemente qué necesitas en tu sitio.';
+      return 'Cuéntame brevemente qué necesitas construir.';
     }
     return undefined;
   }
@@ -220,8 +245,8 @@ export default function Home() {
     }
 
     const lines = [
-      `Hola Fabián, quiero cotizar un sitio web para: ${projectName.trim()}.`,
-      `Alcance aproximado: ${selectedPlan}.`,
+      `Hola Fabián, quiero cotizar un proyecto para: ${projectName.trim()}.`,
+      `Tipo de proyecto: ${selectedPlan}.`,
       replyEmail.trim() ? `Correo de respuesta: ${replyEmail.trim()}.` : '',
       '',
       'Detalles del proyecto:',
@@ -229,7 +254,7 @@ export default function Home() {
     ].filter(Boolean);
 
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      `Cotización de sitio web — ${projectName.trim()}`,
+      `Cotización de proyecto — ${projectName.trim()}`,
     )}&body=${encodeURIComponent(lines.join('\n'))}`;
   }
 
@@ -284,7 +309,7 @@ export default function Home() {
               Sobre mí
             </a>
             <a href="#encargos" onClick={closeMenu}>
-              Encargos web
+              Encargos
             </a>
             <a href="#contacto" onClick={closeMenu}>
               Contacto
@@ -334,7 +359,7 @@ export default function Home() {
                 GitHub ↗
               </a>
               <a className="quiet-link" href="#encargos">
-                ¿Buscas un sitio web? →
+                ¿Proyecto por encargo? →
               </a>
             </div>
           </div>
@@ -589,10 +614,10 @@ export default function Home() {
             <span id="cotizar" className="anchor-alias" aria-hidden="true" />
 
             <div className="section-head">
-              <h2>Sitios web por encargo</h2>
+              <h2>Desarrollo por encargo</h2>
               <p>
-                Además de proyectos de software, diseño y desarrollo sitios web rápidos y claros
-                para negocios, estudios o proyectos que necesitan presencia propia en internet.
+                Además de mis proyectos propios, desarrollo sitios web, sistemas internos y
+                aplicaciones a medida para negocios, equipos o proyectos independientes.
               </p>
             </div>
 
@@ -639,35 +664,25 @@ export default function Home() {
                     <h3>{tier.name}</h3>
                     <p>{tier.summary}</p>
                   </div>
-                  <p className="tier-price">desde {tier.price}</p>
+                  <p className="tier-price">{tier.price}</p>
                   <button
                     type="button"
                     className="btn-secondary tier-cta"
-                    onClick={() => openQuoteForTier(tier.name)}
+                    onClick={() => openQuoteForTier(tier.planValue)}
                   >
-                    Cotizar este alcance
+                    {tier.cta}
                   </button>
                 </article>
               ))}
             </div>
 
-            <div className="tiers-meta">
-              <p>
-                Dominio y hospedaje opcionales desde <span className="tabular">$999 MXN/año</span>{' '}
-                · Mantenimiento desde <span className="tabular">$199 MXN/mes</span>.
-              </p>
-              <a className="inline-link" href="guia-servicios-web.pdf" download>
-                Descargar guía de servicios en PDF ↓
-              </a>
-            </div>
-
             <div className="disclosure-stack">
               <details className="disclosure-panel" ref={quoteDetailsRef}>
-                <summary>Solicitar cotización para un sitio web</summary>
+                <summary>Solicitar cotización para web, sistema o aplicación</summary>
                 <div className="disclosure-body">
                   <form className="quote-form" onSubmit={handleQuoteSubmit} noValidate>
                     <fieldset className="radio-group">
-                      <legend>Alcance aproximado</legend>
+                      <legend>Tipo de proyecto</legend>
                       <div className="radio-options">
                         {PLAN_OPTIONS.map(option => (
                           <label key={option} className="radio-label">
@@ -738,7 +753,7 @@ export default function Home() {
 
                     <div className="form-field">
                       <label htmlFor="quote-details">
-                        ¿Qué necesitas que haga tu sitio? <span aria-hidden="true">*</span>
+                        ¿Qué necesitas construir? <span aria-hidden="true">*</span>
                       </label>
                       <textarea
                         ref={detailsInputRef}
@@ -746,7 +761,7 @@ export default function Home() {
                         name="projectDetails"
                         rows={3}
                         required
-                        placeholder="Ej. Mostrar servicios, recibir mensajes por WhatsApp o un catálogo sencillo."
+                        placeholder="Ej. Sitio web, panel administrativo, app en Linux/PWA o automatización."
                         value={projectDetails}
                         aria-invalid={touched.details && Boolean(errors.details)}
                         aria-describedby={errors.details ? 'err-details' : undefined}
@@ -771,41 +786,6 @@ export default function Home() {
                       </p>
                     </div>
                   </form>
-                </div>
-              </details>
-
-              <details className="disclosure-panel">
-                <summary>Preguntas frecuentes sobre encargos web</summary>
-                <div className="disclosure-body faq-items">
-                  <div>
-                    <h3>¿Qué necesitas para empezar?</h3>
-                    <p>
-                      Cuéntame qué ofreces y qué objetivo tiene el sitio. Logo, fotos y textos
-                      pueden integrarse después.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>¿Cómo se define el alcance y el tiempo?</h3>
-                    <p>
-                      En la cotización dejamos por escrito secciones, revisiones y fecha estimada
-                      de entrega antes de arrancar.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>¿Cómo se realiza el pago?</h3>
-                    <p>
-                      Como referencia se trabaja con 50% de anticipo y 50% contra entrega; todo
-                      queda especificado en la cotización.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>¿Incluye dominio, hospedaje o pasarela de pagos?</h3>
-                    <p>
-                      Son opcionales según el proyecto. Dominio y hospedaje parten de $999 MXN/año
-                      y las comisiones de terceros (como pasarelas de pago) van por cuenta del
-                      cliente.
-                    </p>
-                  </div>
                 </div>
               </details>
             </div>
