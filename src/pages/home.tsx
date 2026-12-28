@@ -302,9 +302,6 @@ export default function Home() {
             <a href="#proyectos" onClick={closeMenu}>
               Proyectos
             </a>
-            <a href="#skills" onClick={closeMenu}>
-              Stack y Linux
-            </a>
             <a href="#sobre-mi" onClick={closeMenu}>
               Sobre mí
             </a>
@@ -313,6 +310,9 @@ export default function Home() {
             </a>
             <a href="#contacto" onClick={closeMenu}>
               Contacto
+            </a>
+            <a href="#skills" onClick={closeMenu}>
+              Stack
             </a>
             <a
               className="nav-external"
@@ -499,11 +499,11 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="section section-tinted" id="skills">
+        <section className="section section-tinted" id="enfoque">
           <div className="container">
             <div className="section-head">
-              <h2>Stack, entorno Linux y forma de trabajo</h2>
-              <p>Herramientas que uso a diario y cómo las aplico en proyectos reales.</p>
+              <h2>Forma de trabajo</h2>
+              <p>Cómo aplico Linux, desarrollo web e inteligencia artificial en proyectos reales.</p>
             </div>
 
             <div className="notes-grid">
@@ -535,45 +535,6 @@ export default function Home() {
                   tareas reales, manteniendo la arquitectura limpia y el control del código.
                 </p>
               </article>
-            </div>
-
-            <div className="skills-columns">
-              {SKILL_GROUPS.map(group => (
-                <div
-                  key={group.id}
-                  className={`skill-group${group.wide ? ' skill-group-wide' : ''}`}
-                >
-                  <h3>{group.title}</h3>
-                  <ul className="skill-list">
-                    {group.items.map(item => (
-                      <li key={item.name}>
-                        <img
-                          className="skill-icon"
-                          src={`portfolio-assets/logos/${item.icon}`}
-                          alt=""
-                          width={18}
-                          height={18}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="skill-link"
-                          >
-                            {item.name} ↗
-                          </a>
-                        ) : (
-                          <span>{item.name}</span>
-                        )}
-                        {item.note && <span className="skill-badge">{item.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -809,6 +770,53 @@ export default function Home() {
               <span className="copy-status" role="status" aria-live="polite">
                 {copyStatus}
               </span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-tinted" id="skills">
+          <div className="container">
+            <div className="section-head">
+              <h2>Stack y herramientas</h2>
+            </div>
+
+            <div className="skills-columns">
+              {SKILL_GROUPS.map(group => (
+                <div
+                  key={group.id}
+                  className={`skill-group${group.wide ? ' skill-group-wide' : ''}`}
+                >
+                  <h3>{group.title}</h3>
+                  <ul className="skill-list">
+                    {group.items.map(item => (
+                      <li key={item.name}>
+                        <img
+                          className="skill-icon"
+                          src={`portfolio-assets/logos/${item.icon}`}
+                          alt=""
+                          width={18}
+                          height={18}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="skill-link"
+                          >
+                            {item.name} ↗
+                          </a>
+                        ) : (
+                          <span>{item.name}</span>
+                        )}
+                        {item.note && <span className="skill-badge">{item.note}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>
