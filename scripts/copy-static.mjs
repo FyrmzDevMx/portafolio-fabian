@@ -40,8 +40,11 @@ for (const entry of await readdir(root, {withFileTypes: true})) {
     const target = resolve(output, 'portfolio-assets');
     await mkdir(target, {recursive: true});
     for (const asset of await readdir(source, {withFileTypes: true})) {
-      if (asset.isFile() && /^demo-(?:bodega|veterinaria|hotel)\.png$/.test(asset.name)) {
+      if (asset.isFile() && /^(?:demo-(?:bodega|veterinaria|hotel)\.png|bocchi2\.webp)$/.test(asset.name)) {
         await cp(resolve(source, asset.name), resolve(target, asset.name));
+      }
+      if (asset.isDirectory() && asset.name === 'logos') {
+        await cp(resolve(source, 'logos'), resolve(target, 'logos'), {recursive: true});
       }
     }
     continue;
