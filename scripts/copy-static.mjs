@@ -29,7 +29,7 @@ for (const entry of await readdir(root, {withFileTypes: true})) {
         const target = resolve(output, 'ejemplos', 'assets');
         await mkdir(target, {recursive: true});
         for (const asset of await readdir(resolve(source, 'assets'), {withFileTypes: true})) {
-          if (!asset.isFile() || !/\.(?:png|jpe?g|webp|svg|js|css)$/.test(asset.name)) continue;
+          if (!asset.isFile() || !/\.(?:png|jpe?g|webp|svg)$/.test(asset.name)) continue;
           await cp(resolve(source, 'assets', asset.name), resolve(target, asset.name));
         }
       }

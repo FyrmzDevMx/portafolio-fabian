@@ -79,25 +79,25 @@ const SKILL_GROUPS: SkillGroup[] = [
 
 const WEB_SAMPLES = [
   {
-    title: 'Bodega de vinos',
-    kind: 'Catálogo de productos',
+    title: 'Casa Bruma · Vinos',
+    kind: 'Botella interactiva 360° y maridaje',
     href: 'ejemplos/bodega/',
     image: 'portfolio-assets/demo-bodega.png',
-    alt: 'Ejemplo conceptual de sitio web para una bodega de vinos',
+    alt: 'Demo interactiva de Casa Bruma con botella de vino giratoria 360°',
   },
   {
-    title: 'Clínica veterinaria',
-    kind: 'Servicios y contacto',
+    title: 'Clínica Nido · Veterinaria',
+    kind: 'Mapa interactivo de bienestar animal',
     href: 'ejemplos/veterinaria/',
     image: 'portfolio-assets/demo-veterinaria.png',
-    alt: 'Ejemplo conceptual de sitio web para una clínica veterinaria',
+    alt: 'Demo interactiva de Clínica Nido con mapa anatómico de bienestar',
   },
   {
-    title: 'Hotel',
-    kind: 'Habitaciones y espacios',
+    title: 'Casa Lumbre · Hotel',
+    kind: 'Luz día/noche y plano arquitectónico',
     href: 'ejemplos/hotel/',
     image: 'portfolio-assets/demo-hotel.png',
-    alt: 'Ejemplo conceptual de sitio web para un hotel',
+    alt: 'Demo interactiva de Casa Lumbre con control solar y plano de suites',
   },
 ];
 
