@@ -518,11 +518,12 @@ export default function Home() {
             <div className="about-copy">
               <h2>Sobre mí</h2>
               <p>
-                Soy desarrollador de software independiente y estudiante de Ingeniería en Ciencia
-                de Datos en la Universidad del Valle de México. Me enfoco en construir sistemas
-                autónomos, herramientas útiles y aplicaciones web bien estructuradas, con especial
-                interés en Linux, desarrollo frontend/backend y aplicaciones web progresivas
-                (PWA). Colaboro con el equipo de Zorin para acercar Linux a más personas en México.
+                Soy Fabián Ramírez Sánchez, desarrollador de software independiente y estudiante de
+                Ingeniería en Ciencia de Datos en la Universidad del Valle de México. Me enfoco en
+                construir sistemas autónomos, herramientas útiles y aplicaciones web bien
+                estructuradas, con especial interés en Linux, desarrollo frontend/backend y
+                aplicaciones web progresivas (PWA). Colaboro con el equipo de Zorin para acercar
+                Linux a más personas en México.
               </p>
               <p>
                 Uso la inteligencia artificial como una extensión práctica de ingeniería, no como

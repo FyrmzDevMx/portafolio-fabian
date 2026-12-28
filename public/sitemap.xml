@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fyramirez.dev/</loc></url>
-  <url><loc>https://fyramirez.dev/ejemplos/bodega/</loc></url>
-  <url><loc>https://fyramirez.dev/ejemplos/veterinaria/</loc></url>
-  <url><loc>https://fyramirez.dev/ejemplos/hotel/</loc></url>
+  <url>
+    <loc>https://fyramirez.dev/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://fyramirez.dev/activacion-licencias/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
 </urlset>
